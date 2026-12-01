@@ -35,14 +35,12 @@ function getMapConfigUrl() {
 
 function mockUrlIfDev(url) {
     if (import.meta.env.DEV) {
-        var originalUrl = url
         var query = ""
         if (url.indexOf("?") > 0) {
             query = "_" + url.replace(/.*\?/, '')
             url = url.replace(/\?.*/, '')
         }
         url = url.replace("/to-be-replaced-by-context-path", "/to-be-replaced-by-context-path/mockdata") + query + ".json"
-        console.log('DEVELOPMENT! ' + originalUrl + " -> " + url);
     }
     return url
 }
@@ -85,14 +83,13 @@ async function fetchData() {
     var url = mockUrlIfDev(retrieveBaseUrl())
     const response = await fetch(url, {
         headers: {
-            "Content-Type": "application/json",
+            "Accept": "application/json"
         }
     })
     if (!response.ok) {
        throw new Error(`Response status: ${response.status}`);
      }
     const data = await response.json();
-    console.log("got data", data);
     return data
 }
 

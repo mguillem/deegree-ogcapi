@@ -30,5 +30,11 @@ npm run build
 npm run lint
 ```
 
+## Update dependencies
+
+```
+docker run --rm -v $PWD:/app --workdir=/app node npm update
+```
+
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).

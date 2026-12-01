@@ -70,7 +70,6 @@ async function fetchData(comp) {
     
     comp.apilink = firstByRel(data.links, 'service-doc')
     comp.collectionlink = firstByRel(data.links, 'data')
-    console.log("comp.collectionlink", comp.collectionlink)
     comp.conformanceLink = firstByRel(data.links, 'conformance')
     comp.metadataLink = firstByRel(data.links, 'describedBy', true)
     comp.licenseLink = firstByRel(data.links, 'license')

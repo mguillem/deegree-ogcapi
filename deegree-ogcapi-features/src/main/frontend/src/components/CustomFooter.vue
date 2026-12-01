@@ -34,11 +34,10 @@ async function fetchData(comp) {
     var url = api.getHtmlConfigUrl()
     const response = await fetch(url, {
         headers: {
-            "Content-Type": "application/json",
+            "Accept": "application/json"
         }
     })
     const result = await response.json();
-    console.log('Got config data. Creating', result)
     if (result.documentationUrl) {
         comp.helpUrl = result.documentationUrl;
     }

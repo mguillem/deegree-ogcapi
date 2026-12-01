@@ -23,7 +23,11 @@ export default {
     },
     computed: {
         internalRelPath() {
-            return api.getAppRelativePath(this.href)
+            if (this.href && !this.href.startsWith("/") && !this.href.match("https?://.*")) {
+                return this.href                
+            }
+            else
+                return api.getAppRelativePath(this.href)
         }
     }
 }

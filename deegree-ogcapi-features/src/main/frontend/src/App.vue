@@ -40,9 +40,7 @@ import * as api from './backendApi.js';
 function getPageType() {
     var appPath = window.location.href.replace(new RegExp("http?://[^/]+/"), "").replace("?.*", "").replace("#.*", "").replace(/.*datasets\/?/, "");
 
-    console.log("appPath", appPath)
     var parts = appPath.split("/")
-    console.log("parts", parts)
     /*  
     http://localhost:8182/deegree-ogcapi-pg/datasets/ -> landingpage.html
     http://localhost:8182/deegree-ogcapi-pg/datasets/BoreholeML_3.2.0 -> datasets.html
@@ -77,7 +75,6 @@ function getPageType() {
             break
     }
         
-    console.log("pagetType", response)
     return response
 }
 
@@ -90,14 +87,12 @@ function extracLinks(pageType) {
     }
 
     if (pageType.type == "datasets") {
-        console.log("datasets")
         return data
     }
     
     link += "/" + pageType.dataset
     data.links.push({text: pageType.dataset, to: link})
     if (pageType.type == "dataset") {
-        console.log("dataset", data)
         return data
     }
     link += "/" + (pageType.type == "conformance" ? "cnformance" : "collections")
@@ -121,7 +116,6 @@ function extracLinks(pageType) {
     link += "/" + pageType.item
     data.links.push({text: pageType.item, to: link})
     
-    console.log("breadcrumb data", data)
     return data
 }
 

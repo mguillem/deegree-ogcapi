@@ -76,7 +76,7 @@ async function fetchData(comp) {
     document.title = "Collections"
     const response = await fetch(api.getCurrentDatasetUrl(), {
         headers: {
-            "Content-Type": "application/json",
+            "Accept": "application/json"
         }
     })
     if (response.ok) {

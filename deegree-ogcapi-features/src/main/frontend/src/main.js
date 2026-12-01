@@ -14,8 +14,6 @@ import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'
 import 'ol/ol.css'
 
-console.log('Running')
-
 const routes = [
   { path: '/', component: DataSets },
   { path: '/:context/datasets', component: DataSets },

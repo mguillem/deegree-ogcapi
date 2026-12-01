@@ -13,9 +13,6 @@
                     <div class="row">
                         <div class="col d-flex justify-content-center">
                             <BPagination v-model="currentPage" :total-rows="numberMatched" :per-page="perPage" />
-                            <!--
-                        <b-pagination-nav :kex="paging" :link-gen="linkGen" v-model="currentPage" :number-of-pages="numberOfPages" use-router></b-pagination-nav>
-                        -->
                         </div>
                     </div>
                     <div class="row">
@@ -40,13 +37,6 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <!--
-                                                        <tr v-for="property in feature.properties" :key="property.name">
-                                                            <td>{{ property.name }}</td> 
-                                                            <td>{{ truncate(property.value) }}
-                                                                <a href="http://localhost:8182/deegree-ogcapi-pg/datasets/BoreholeML_3.2.0/collections/Borehole/items/B10001?f=json" target="_blank">Complex object, view as json</a></td>
-                                                        </tr>
-                                                        -->
                                                                 <tr v-for="(property, attribute) in feature.properties"
                                                                     :key="property">
                                                                     <td v-cloak>{{ attribute }}</td>
@@ -68,16 +58,12 @@
                     <div class="row">
                         <div class="col d-flex justify-content-center">
                             <BPagination v-model="currentPage" :total-rows="numberMatched" :per-page="perPage" />
-                            <!--
-                        <b-pagination-nav :kex="paging" :link-gen="linkGen" v-model="currentPage" :number-of-pages="numberOfPages" use-router></b-pagination-nav>
-                        -->
                         </div>
                     </div>
                 </div>
                 <div class="col-5">
                     <FeatureMap v-if="geoData.type" :geoData="geoData" />
                 </div>
-
             </div>
         </div>
     </BApp>
@@ -105,7 +91,6 @@ async function fetchFeatureCollectionItem(comp) {
         }
     })
     const result = await response.json();
-    console.log(result);
     comp.updateFromItem(result)
 }
 
@@ -114,14 +99,13 @@ async function fetchPage(page, comp) {
     var url = api.getCurrentPageUrlWithQuery(query)
     const response = await fetch(url, {
         headers: {
-            "Content-Type": "application/json",
+            "Accept": "application/geo+json"
         }
     })
     if (!response.ok) {
        throw new Error(`Response status: ${response.status}`);
      }
     const result = await response.json();
-    console.log("got results", result);
     comp.updateFromResults(result)
 }
 
@@ -141,8 +125,7 @@ export default {
     name: 'FeatureItems',
     watch: {
         // whenever question changes, this function will run
-        currentPage(newCurrentPage, oldCurrentPage) {
-            console.log("currentPage changed: ", newCurrentPage, oldCurrentPage)
+        currentPage(newCurrentPage) {
             fetchPage(newCurrentPage, this)
         }
     },
@@ -177,7 +160,6 @@ export default {
             this.numberMatched = data.numberMatched
             this.geoData.type = data.type
             this.geoData.features = data.features
-            console.log("data.features", data.features)
             this.currentItems = addGeneratedIds(data.features, "page" + this.currentPage)
         }
     },

@@ -175,7 +175,6 @@ function displayFeatureInfo(pixel, target) {
 async function setupMap(comp) {
     // proxied data are not recognized as GeoData, "restore it". A better way?
     var geoData = comp.geoData
-    console.log("geoData", geoData)
     if (!geoData || !geoData.type) {
         console.log("No geoData, Skipping", geoData)
         return
@@ -204,17 +203,8 @@ export default {
     props: {
         geoData: [Array, Object]
     },
-    watch: {
-      // whenever question changes, this function will run
-      geoData(newGeoData) {
-        console.log("GeoData changed", newGeoData)
-      }
-    },
     beforeMount() {
         setupMap(this)
-    },
-    updated() {
-        console.log("FeatureMap updated")  
     }
 }
 </script>
