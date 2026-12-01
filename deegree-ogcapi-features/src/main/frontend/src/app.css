@@ -7,7 +7,6 @@
 /* Logo */
 
 .navbar-brand {
-    display:none;
 /*
   background: url("https://localhost:8080/logo.png") center / contain no-repeat;
   width: 110px;
@@ -18,19 +17,19 @@
 /* Breadcrump */
  /* Breadcrump */
  nav .breadcrumb-item.active {
-   color: #F5BE5A !important;
+   color: #F5BE5A;
  }
  
  nav .breadcrumb-item a:link {
-   color: #ffffff !important;
+   color: #ffffff;
  }
  
  nav .breadcrumb-item a:visited {
-   color: #ffffff !important;
+   color: #ffffff;
  }
  
  nav .breadcrumb-item a:hover {
-   color: #F5BE5A !important;
+   color: #F5BE5A;
    text-decoration: underline;
  }
  

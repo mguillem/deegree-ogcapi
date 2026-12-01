@@ -2,15 +2,11 @@
   <BApp>
     <header>
         <nav class="navbar navbar-default">
-            <div class="container-fluid">
+            <div class="container-fluid" id="breadcrumpContainer">
                 <a class="navbar-brand" href="#"></a>
-                <ul class="nav" id="breadcrump">
-                    <li v-for="link in links" :key="link.label" class="breadcrumb-item">
-                        <SmartLink :href="link.path">{{ link.label }}</SmartLink>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ lastLink.label }}</li>
-                </ul>
-                <ul class="nav justify-content-end">
+                <BBreadcrumb :items="links" />
+                <nav>
+                <ol class="nav justify-content-end breadcrumb">
                     <li class="nav-item">
                         <a class="nav-link" href="?f=json" target="_blank">{{ jsonLinkLabel }}</a>
                     </li>
@@ -21,7 +17,8 @@
                         <a class="nav-link disabled" href="?f=html" tabindex="-1" aria-disabled="true"
                            target="_blank">HTML</a>
                     </li>
-                </ul>
+                </ol>
+                </nav>
             </div>
         </nav>
     </header>
@@ -32,9 +29,8 @@
 </template>
 
 <script setup>
-import {BApp} from 'bootstrap-vue-next'
+import {BApp, BBreadcrumb} from 'bootstrap-vue-next'
 import CustomFooter from './components/CustomFooter.vue'
-import SmartLink from './components/SmartLink.vue'
 import './app.css'
 </script>
 
@@ -86,47 +82,44 @@ function getPageType() {
 }
 
 function extracLinks(pageType) {
-    var link = api.getAppBaseUrl() + "datasets"
+    var link = api.getAppBaseUrl().replace(new RegExp("http?://[^/]+"), "") + "datasets"
     var data = {
-        links: [ { label: "Datasets", path: link } ]
+        links: [ { text: "Datasets", to: link } ],
+        jsonLinkLabel: "JSON",
+        xmlLinkLabel: "XML"
     }
+
     if (pageType.type == "datasets") {
         console.log("datasets")
         return data
     }
-    data.xmlLinkLabel = "XML"
-    data.jsonLinkLabel = "JSON"
     
-    if (pageType.type == "datasets") {
-        return data
-    }
-
     link += "/" + pageType.dataset
-    data.links.push({label: pageType.dataset, path: link})
+    data.links.push({text: pageType.dataset, to: link})
     if (pageType.type == "dataset") {
         console.log("dataset", data)
         return data
     }
     link += "/" + (pageType.type == "conformance" ? "cnformance" : "collections")
-    data.links.push({label: pageType.type == "conformance" ? "Conformance" : "Collections", path: link})
+    data.links.push({text: pageType.type == "conformance" ? "Conformance" : "Collections", to: link})
     if (pageType.type == "conformance" || pageType.type == "collections") {
         return data
     }
     link += "/" + pageType.collection
-    data.links.push({label: pageType.collection, path: link})
+    data.links.push({text: pageType.collection, to: link})
     if (pageType.type == "collection") {
         return data
     }
     link += "/items"
     data.jsonLinkLabel = 'GeoJSON'
     data.xmlLinkLabel = 'GML'
-    data.links.push({label: "Features", path: link})
+    data.links.push({text: "Features", to: link})
     if (pageType.type == "features") {
         return data
     }
     
     link += "/" + pageType.item
-    data.links.push({label: pageType.item, path: link})
+    data.links.push({text: pageType.item, to: link})
     
     console.log("breadcrumb data", data)
     return data
@@ -136,7 +129,6 @@ export default {
   name: 'MainPage',
   data() { return {
     links: [],
-    lastLink: {},
     jsonLinkLabel: '',
     xmlLinkLabel: ''
   }
@@ -145,9 +137,7 @@ export default {
       $route(){
         var pageType = getPageType()
         var linksData = extracLinks(pageType)
-        console.log("linksData", linksData)
 
-        this.lastLink = linksData.links.pop()
         this.jsonLinkLabel = linksData.jsonLinkLabel
         this.xmlLinkLabel = linksData.xmlLinkLabel
         this.links = linksData.links

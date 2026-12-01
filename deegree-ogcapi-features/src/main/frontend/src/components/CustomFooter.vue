@@ -2,7 +2,7 @@
   <BApp>
     <footer class="page-footer" id="footer">
         <div class="footer-brand-left"></div>
-        <div class="d-flex row justify-content-between">
+        <div class="d-flex justify-content-between">
             <div class="px-md-5">
                 <a v-cloak v-bind:href="helpUrl" target="_blank" class="help"> Help</a>
             </div>
