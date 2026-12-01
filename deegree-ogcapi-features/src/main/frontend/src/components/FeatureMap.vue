@@ -172,35 +172,49 @@ function displayFeatureInfo(pixel, target) {
   currentFeature = feature;
 }
 
+async function setupMap(comp) {
+    // proxied data are not recognized as GeoData, "restore it". A better way?
+    var geoData = comp.geoData
+    console.log("geoData", geoData)
+    if (!geoData || !geoData.type) {
+        console.log("No geoData, Skipping", geoData)
+        return
+    }
+    var rawData = {
+        type: geoData.type
+    }
+    if (geoData.geometry) {
+        rawData.geometry = geoData.geometry 
+    }
+    if (geoData.id) {
+        rawData.id = geoData.id 
+    }
+    if (geoData.features) {
+        rawData.features = []
+        geoData.features.forEach((feature) =>
+            rawData.features.push(feature)
+        )
+    }
+    
+    fetchConfigAndSetFeature(rawData)
+}
+
 export default {
     name: 'FeatureMap',
     props: {
         geoData: [Array, Object]
     },
+    watch: {
+      // whenever question changes, this function will run
+      geoData(newGeoData) {
+        console.log("GeoData changed", newGeoData)
+      }
+    },
     beforeMount() {
-        // proxied data are not recognized as GeoData, "restore". A better way?
-        var geoData = this.geoData
-        if (!geoData.type) {
-            console.log("No geoData type, Skipping")
-            return
-        }
-        var rawData = {
-            type: geoData.type
-        }
-        if (geoData.geometry) {
-            rawData.geometry = geoData.geometry 
-        }
-        if (geoData.id) {
-            rawData.id = geoData.id 
-        }
-        if (geoData.features) {
-            rawData.features = []
-            geoData.features.forEach((feature) =>
-                rawData.features.push(feature)
-            )
-        }
-        
-        fetchConfigAndSetFeature(rawData)
+        setupMap(this)
+    },
+    updated() {
+        console.log("FeatureMap updated")  
     }
 }
 </script>

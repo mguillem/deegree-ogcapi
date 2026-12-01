@@ -29,7 +29,7 @@
                         </div>
                     </div>
                     <div class="col-md">
-                        <FeatureMap v-if="type" :geoData="this"/>
+                        <FeatureMap v-if="geoData" :geoData="geoData"/>
                     </div>
                 </div>
 
@@ -60,22 +60,20 @@ async function fetchData(comp) {
         comp[prop] = data[prop]
     }
     document.title = data.id
+    comp.geoData = data
 }
 export default {
-  name: 'FeatureItem',
-  data() {
-      return {
-    crs: '',
-    id: '',
-    geometry: {},
-    links: [],
-    properties: [],
-    srsName: '',
-    type: ''
-  }
-  },
-  beforeMount() {
-      fetchData(this)
-  }
+    name: 'FeatureItem',
+    data() {
+        return {
+            id: '',
+            links: [],
+            properties: [],
+            geoData: null
+        }
+    },
+    beforeMount() {
+        fetchData(this)
+    }
 }
 </script>
