@@ -3,6 +3,7 @@
     <header>
         <nav class="navbar navbar-default">
             <div class="container-fluid">
+                <a class="navbar-brand" href="#"></a>
                 <ul class="nav" id="breadcrump">
                     <li v-for="link in links" :key="link.label" class="breadcrumb-item">
                         <SmartLink :href="link.path">{{ link.label }}</SmartLink>
@@ -34,7 +35,7 @@
 import {BApp} from 'bootstrap-vue-next'
 import CustomFooter from './components/CustomFooter.vue'
 import SmartLink from './components/SmartLink.vue'
-import './main.css'
+import './app.css'
 </script>
 
 <script>

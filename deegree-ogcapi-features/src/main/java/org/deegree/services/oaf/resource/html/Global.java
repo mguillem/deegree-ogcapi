@@ -35,9 +35,10 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
+
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
@@ -56,10 +57,23 @@ public class Global {
 	private DeegreeWorkspaceInitializer deegreeWorkspaceInitializer;
 
 	@Operation(hidden = true)
-	@Path("/css/{path: .+\\.css$}")
+	@Path("css/main.css")
 	@GET
-	public InputStream getDefaultCssFile(@PathParam("path") String path) throws FileNotFoundException {
-		return getClass().getResourceAsStream("/css/%s".formatted(path));
+	public Response getDefaultCssFile() throws FileNotFoundException {
+		HtmlViewConfiguration globalHtmlViewConfiguration = deegreeWorkspaceInitializer
+			.getGlobalHtmlViewConfiguration();
+		if (globalHtmlViewConfiguration != null && globalHtmlViewConfiguration.getCssFile() != null)
+			return Response.ok(new FileInputStream(globalHtmlViewConfiguration.getCssFile()), "text/css").build();
+
+		return Response.ok("", "text/css").build(); // default stuff is minified in
+													// /css/app.*.css
+	}
+
+	@Operation(hidden = true)
+	@Path("/css/{path: (app|chunk-vendors).+\\.css$}")
+	@GET
+	public Response getDefaultCssFile(@PathParam("path") String path) throws FileNotFoundException {
+		return Response.ok(getClass().getResourceAsStream("/css/%s".formatted(path)), "text/css").build();
 	}
 
 	@Operation(hidden = true)

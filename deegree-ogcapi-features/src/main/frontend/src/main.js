@@ -13,7 +13,6 @@ import { createWebHistory, createRouter } from 'vue-router'
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'
 import 'ol/ol.css'
-import './main.css'
 
 console.log('Running')
 
