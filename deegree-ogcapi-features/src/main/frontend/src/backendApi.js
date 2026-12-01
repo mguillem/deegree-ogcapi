@@ -72,6 +72,15 @@ function getCurrentFeatureCollectionUrl() {
     throw "Wrong context"
 }
 
+function getCurrentDatasetUrl() {
+    var url = retrieveBaseUrl()
+    var index = url.indexOf("/collections")
+    if (index > 0) {
+        return mockUrlIfDev(url.substring(0, index))
+    }
+    throw "Wrong context"
+}
+
 async function fetchData() {
     var url = mockUrlIfDev(retrieveBaseUrl())
     const response = await fetch(url, {
@@ -118,4 +127,6 @@ export {
     findLinkByRelAndType, 
     findMetadataLinks,
     getAppBaseUrl,
-    getAppRelativePath, getHtmlConfigUrl, getMapConfigUrl, getJsonDataUrlForCurrentPage, getCurrentFeatureCollectionUrl, getCurrentPageUrlWithQuery };
+    getAppRelativePath, 
+    getCurrentDatasetUrl,
+    getHtmlConfigUrl, getMapConfigUrl, getJsonDataUrlForCurrentPage, getCurrentFeatureCollectionUrl, getCurrentPageUrlWithQuery };

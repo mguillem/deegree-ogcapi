@@ -74,6 +74,8 @@ async function fetchData(comp) {
     comp.conformanceLink = firstByRel(data.links, 'conformance')
     comp.metadataLink = firstByRel(data.links, 'describedBy', true)
     comp.licenseLink = firstByRel(data.links, 'license')
+    
+    document.title = data.title
 }
 
 export default {

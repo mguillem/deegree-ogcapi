@@ -24,6 +24,7 @@ import * as api from '../backendApi.js';
 async function fetchData(comp) {
     const data = await api.fetchData() 
     comp.conformsTo = data.conformsTo
+    document.title = "deegree - OGC API Features 1.0 - Conformance Classes"
 }
 
 export default {

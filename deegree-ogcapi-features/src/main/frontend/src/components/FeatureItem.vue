@@ -59,6 +59,7 @@ async function fetchData(comp) {
     for (var prop in data) {
         comp[prop] = data[prop]
     }
+    document.title = data.id
 }
 export default {
   name: 'FeatureItem',

@@ -168,6 +168,7 @@ export default {
         updateFromItem(item) {
             this.title = item.title
             this.description = item.description
+            document.title = "Items - " + item.title
         },
         updateFromResults(items) {
             this.currentItems = addGeneratedIds(items.features, "page" + this.currentPage)

@@ -207,6 +207,8 @@ async function fetchData(comp) {
     
     comp.metadataLinks = api.findMetadataLinks(data.links);
     fetchConfigAndSetExtent(data.extent.spatial.bbox[0], setMapBackgroundAndExtent);
+    
+    document.title = data.title
 }
 
 

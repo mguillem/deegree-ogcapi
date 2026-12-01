@@ -72,6 +72,17 @@ async function fetchData(comp) {
       });
     comp.collectionsMetadata = parseCollectionsMetadataLinks(data.collections);
     comp.licenseLink = api.findLinkByRelAndType(data.links, 'license', 'text/plain');
+    
+    document.title = "Collections"
+    const response = await fetch(api.getCurrentDatasetUrl(), {
+        headers: {
+            "Content-Type": "application/json",
+        }
+    })
+    if (response.ok) {
+        const dataset = await response.json();
+        document.title = "Collections - " + dataset.title
+    }
 
     return data    
 }
