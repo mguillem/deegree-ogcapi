@@ -41,6 +41,7 @@ import static org.deegree.services.oaf.link.LinkRelation.DATA;
 import static org.deegree.services.oaf.link.LinkRelation.SELF;
 import static org.deegree.services.oaf.link.LinkRelation.SERVICE_DESC;
 import static org.deegree.services.oaf.link.LinkRelation.SERVICE_DOC;
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.xmlunit.matchers.HasXPathMatcher.hasXPath;
@@ -48,8 +49,10 @@ import static org.xmlunit.matchers.HasXPathMatcher.hasXPath;
 import java.util.HashMap;
 import java.util.Map;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.Response;
+import org.deegree.services.oaf.TestData;
 import org.deegree.services.oaf.exceptions.OgcApiFeaturesExceptionMapper;
 import org.deegree.services.oaf.link.LinkRelation;
 import org.deegree.services.oaf.openapi.OpenApiCreator;
@@ -74,6 +77,7 @@ class LandingPageTest extends JerseyTest {
 			protected void configure() {
 				bind(mockWorkspaceInitializer()).to(DeegreeWorkspaceInitializer.class);
 				bindAsContract(OpenApiCreator.class);
+				bind(TestData.mockHttpServletRequestWithContextPath("/my-context")).to(HttpServletRequest.class);
 			}
 		});
 		return resourceConfig;
@@ -132,6 +136,7 @@ class LandingPageTest extends JerseyTest {
 		Response response = target("/datasets/oaf").request(TEXT_HTML_TYPE).get();
 		assertThat(response.getStatus(), is(200));
 		assertThat(response.getMediaType(), is(TEXT_HTML_TYPE));
+		assertThat(response.readEntity(String.class), containsString("/my-context"));
 	}
 
 	@Test

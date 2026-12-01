@@ -21,6 +21,7 @@
  */
 package org.deegree.services.oaf.filter;
 
+import org.deegree.services.oaf.TestData;
 import org.deegree.services.oaf.resource.FeatureCollection;
 import org.deegree.services.oaf.workspace.DataAccess;
 import org.deegree.services.oaf.workspace.DeegreeWorkspaceInitializer;
@@ -29,7 +30,7 @@ import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.glassfish.jersey.test.TestProperties;
 import org.junit.jupiter.api.Test;
-
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.Response;
@@ -58,6 +59,7 @@ class OverrideAcceptFilterTest extends JerseyTest {
 			protected void configure() {
 				bind(mockDataAccess()).to(DataAccess.class);
 				bind(mockWorkspaceInitializer()).to(DeegreeWorkspaceInitializer.class);
+				bind(TestData.mockHttpServletRequestWithContextPath("/my-context")).to(HttpServletRequest.class);
 			}
 		});
 		return resourceConfig;

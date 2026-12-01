@@ -61,6 +61,7 @@
 	      </execution>
 	      <execution>
 	        <id>npm install</id>
+	        <!-- generates nasty errors on the console to ignore: npm warn EBADENGINE Unsupported engine... -->
 	        <goals>
 	          <goal>npm</goal>
 	        </goals>
@@ -71,6 +72,7 @@
 	      </execution>
 	      <execution>
 	        <id>npm run build</id>
+            <!-- generates nasty info message as error on the console. Just ignore them -->
 	        <goals>
 	          <goal>npm</goal>
 	        </goals>

@@ -52,9 +52,14 @@ import org.deegree.services.oaf.workspace.configuration.OafDatasetConfiguration;
 import org.deegree.services.oaf.workspace.configuration.OafDatasets;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
+import org.mockito.Mockito;
 
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLStreamException;
+
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -221,6 +226,14 @@ public class TestData {
 		FeatureInputStream featureStream = new MemoryFeatureInputStream(featureCollection);
 		Feature feature = featureStream.iterator().next();
 		return feature;
+	}
+
+	public static HttpServletRequest mockHttpServletRequestWithContextPath(String contextPath) {
+		ServletContext mockServletContext = Mockito.mock(ServletContext.class);
+		Mockito.when(mockServletContext.getContextPath()).thenReturn(contextPath);
+		HttpServletRequest mockHttpRequest = Mockito.mock(HttpServletRequest.class);
+		Mockito.when(mockHttpRequest.getServletContext()).thenReturn(mockServletContext);
+		return mockHttpRequest;
 	}
 
 }
