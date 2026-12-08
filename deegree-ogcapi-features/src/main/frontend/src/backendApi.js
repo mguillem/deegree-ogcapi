@@ -80,7 +80,7 @@ function getCurrentDatasetUrl() {
 }
 
 async function fetchData() {
-    var url = mockUrlIfDev(retrieveBaseUrl())
+    var url = mockUrlIfDev(retrieveBaseUrl()) + '?f=json'
     const response = await fetch(url, {
         headers: {
             "Accept": "application/json"
